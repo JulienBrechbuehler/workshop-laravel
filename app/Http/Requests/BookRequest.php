@@ -25,6 +25,7 @@ class BookRequest extends FormRequest
             'title' => 'required|min:5|max:25',
             'pages' => 'required|integer|min:1|max:999',
             'quantity' => 'required|integer|min:0|max:99',
+            'author_id' => 'nullable|exists:authors,id|integer'
         ];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\BookRequest;
+use App\Models\Author;
 use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -35,7 +36,8 @@ class BookController extends Controller
      */
     public function create()
     {
-        return view('books/create', ['title' => 'Create a Book']);
+        $authors = Author::all();
+        return view('books/create', ['title' => 'Create a Book', 'authors' => $authors]);
     }
 
     /**
@@ -43,6 +45,8 @@ class BookController extends Controller
      */
     public function store(BookRequest $request)
     {
+        $request->flash(); // Pour garder les données en cas d'erreur de validation
+
         $data = $request->validated();
         $book = new Book($data);
         $book->save();
@@ -69,9 +73,11 @@ class BookController extends Controller
     public function edit(string $id)
     {
         $book = Book::findOrFail($id);
+        $authors = Author::all();
         return view('books/edit', [
             'book' => $book,
-            'title' => 'Book Edit'
+            'title' => 'Book Edit',
+            'authors' => $authors
         ]);
     }
 
@@ -80,6 +86,8 @@ class BookController extends Controller
      */
     public function update(BookRequest $request, string $id)
     {
+        $request->flash(); // Pour garder les données en cas d'erreur de validation
+
         $book = Book::findOrFail($id);
         $data = $request->validated();
         $book->fill($data);

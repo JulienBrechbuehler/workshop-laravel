@@ -29,6 +29,12 @@
                             {{ $book->quantity }}
                         </div>
                     </div>
+                    <div class="row mt-3">
+                        <div class="form-group col-12">
+                            <strong>Auteur :</strong>
+                            {{ $book->author != null ? $book->author->name : 'Aucun auteur' }}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
