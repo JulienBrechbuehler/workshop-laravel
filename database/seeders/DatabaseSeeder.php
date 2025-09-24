@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
         \App\Models\User::truncate();
 
         \App\Models\User::factory(10)->create();
+        $this->call(\Database\Seeders\BookSeeder::class);
         // TODO-3-6 Ajouter le seeder "BookSeeder" ici en utilisant "$this->call(...)"
     }
 }
